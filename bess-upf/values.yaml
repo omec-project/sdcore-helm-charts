@@ -5,8 +5,8 @@
 images:
   repository: "ghcr.io/omec-project/" # default GitHub Registry
   tags:
-    bess: upf-bess:rel-2.6.5
-    pfcp: upf-pfcp:rel-2.6.5
+    bess: upf-bess:rel-2.6.6
+    pfcp: upf-pfcp:rel-2.6.6
     sriov: aether-cni:rel-1.4.2
     tools: pod-init:rel-1.3.2
   pullPolicy: IfNotPresent

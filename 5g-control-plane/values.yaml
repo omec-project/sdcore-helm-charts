@@ -13,13 +13,13 @@ images:
     nrf: 5gc-nrf:rel-3.1.4
     nssf: 5gc-nssf:rel-3.1.3
     pcf: 5gc-pcf:rel-3.2.3
-    smf: 5gc-smf:rel-4.3.4
+    smf: 5gc-smf:rel-4.3.5
     udm: 5gc-udm:rel-3.1.3
     udr: 5gc-udr:rel-3.1.3
     webui: 5gc-webui:rel-3.1.5
     metricfunc: metricfunc:rel-2.1.4
-    sctplb: sctplb:rel-1.9.5
-    upfadapter: upfadapter:rel-2.2.2
+    sctplb: sctplb:rel-1.10.0
+    upfadapter: upfadapter:rel-2.3.0
   pullPolicy: IfNotPresent
 
 nodeSelectors:
