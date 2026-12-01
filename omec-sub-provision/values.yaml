@@ -6,7 +6,7 @@ images:
   repository: "ghcr.io/omec-project/" # default GitHub Registry
   tags:
     init: pod-init:rel-1.3.2
-    simapp: simapp:rel-1.9.6
+    simapp: simapp:rel-1.10.0
   pullPolicy: IfNotPresent
 
 nodeSelectors:
