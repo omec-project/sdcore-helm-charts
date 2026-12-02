@@ -28,9 +28,9 @@ nodeSelectors:
   value: true
 
 # Pod security context of the network functions: they run as a non-root user.
-# Set it to null to run them as the images' default user (root). With
-# config.coreDump.enabled it is not applied, because writing core dumps to the
-# host needs root.
+# Set it to null to run them as the images' default user (root). It also applies
+# with config.coreDump.enabled: only the coredump init container runs as root,
+# and it hands the core dump directory to runAsUser:runAsGroup.
 podSecurityContext:
   runAsNonRoot: true
   runAsUser: 1000
