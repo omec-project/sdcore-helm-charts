@@ -1,5 +1,5 @@
+# Copyright (C) 2026 Intel Corporation
 # Copyright 2020-present Open Networking Foundation
-#
 # SPDX-License-Identifier: Apache-2.0
 
 images:
@@ -143,6 +143,17 @@ config:
         cpiface:
           hostname: "upf"
           http_port: "8080"
+          # UPF-based UE IP allocation (off by default: the SMF allocates UE addresses).
+          # When enabled, the UPF allocates from one pool per DNN, chosen by the
+          # Network Instance the SMF sends. Pools must be IPv4 CIDRs of at least a /30
+          # and must not overlap. The former single "ue_ip_pool" string is deprecated
+          # and cannot be combined with "ue_ip_pools".
+          # enable_ue_ip_alloc: true
+          # ue_ip_pools:
+          #   - dnn: "internet"
+          #     pool: "192.168.100.0/24"
+          #   - dnn: "ims"
+          #     pool: "192.168.101.0/24"
         # Default global rate limits. Can be changed at runtime via BESS gRPC.
         slice_rate_limit_config:
           # Uplink

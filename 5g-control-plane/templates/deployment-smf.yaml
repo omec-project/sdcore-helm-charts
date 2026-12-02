@@ -1,5 +1,5 @@
 {{/*
-# Copyright 2024-present Intel Corporation
+# Copyright (C) 2024-present Intel Corporation
 # Copyright 2020-present Open Networking Foundation
 
 # SPDX-License-Identifier: Apache-2.0
@@ -51,10 +51,6 @@ spec:
       - name: smf
         image: {{ .Values.images.repository }}{{ .Values.images.tags.smf }}
         imagePullPolicy: {{ .Values.images.pullPolicy }}
-      {{ if .Values.config.coreDump.enabled }}
-        securityContext:
-          runAsUser: 0
-      {{ end }}
         stdin: true
         tty: true
         command: [ /opt/smf-run.sh ]

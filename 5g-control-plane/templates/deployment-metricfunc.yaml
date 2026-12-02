@@ -1,5 +1,5 @@
 {{/*
-# Copyright 2024-present Intel Corporation
+# Copyright (C) 2024-present Intel Corporation
 # Copyright 2022-present Open Networking Foundation
 
 # SPDX-License-Identifier: Apache-2.0
@@ -36,14 +36,13 @@ spec:
         imagePullPolicy: {{ .Values.images.pullPolicy }}
         command: ['sh', '-c', 'until nslookup kafka && nc -z -w 2 kafka 9092; do echo waiting for kafka listener; sleep 4; done;']
       {{- end }}
+    {{- if .Values.config.coreDump.enabled }}
+      {{- tuple "metricfunc" . | include "5g-control-plane.coredump_init" | nindent 6 }}
+    {{- end }}
       containers:
       - name: metricfunc
         image: {{ .Values.images.repository }}{{ .Values.images.tags.metricfunc }}
         imagePullPolicy: {{ .Values.images.pullPolicy }}
-      {{- if .Values.config.coreDump.enabled }}
-        securityContext:
-          runAsUser: 0
-      {{- end }}
         stdin: true
         tty: true
         command: [ "/opt/metricfunc-run.sh" ]
@@ -79,5 +78,6 @@ spec:
       - name: coredump
         hostPath:
           path: {{ .Values.config.coreDump.path }}
+          type: DirectoryOrCreate
     {{- end }}
 {{- end }}
