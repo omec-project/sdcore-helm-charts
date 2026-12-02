@@ -1,6 +1,6 @@
 {{- /*
 
-# Copyright (c) 2026 Intel Corporation
+# Copyright (C) 2026 Intel Corporation
 # Copyright 2020-present Open Networking Foundation
 #
 # SPDX-License-Identifier: Apache-2.0
@@ -54,18 +54,31 @@ Render init container for coredump.
 {{- define "5g-control-plane.coredump_init" -}}
 {{- $pod := index . 0 -}}
 {{- $context := index . 1 -}}
+{{- $psc := $context.Values.podSecurityContext | default dict -}}
 - name: {{ $pod }}-coredump-init
-  image: {{ $context.Values.images.tags.init | quote }}
+  image: {{ $context.Values.images.repository }}{{ $context.Values.images.tags.init }}
   imagePullPolicy: {{ $context.Values.images.pullPolicy }}
+  # Root and privileged: core_pattern is a node-wide kernel setting, and the
+  # host directory the cores land in is created by the kubelet as root. The
+  # network function itself keeps running as the non-root pod user; this
+  # container hands it the directory so the binary copy in its run script and
+  # the kernel, which writes a core with the crashing process's credentials,
+  # can both write there.
   securityContext:
     privileged: true
     runAsUser: 0
+    runAsNonRoot: false
   command: ["sh", "-xc"]
   args:
-    - echo '/tmp/coredump/core.%h.%e.%t' > /mnt/host-rootfs/proc/sys/kernel/core_pattern
+    - |
+      echo '/tmp/coredump/core.%h.%e.%t' > /mnt/host-rootfs/proc/sys/kernel/core_pattern
+      chown {{ $psc.runAsUser | default 1000 }}:{{ $psc.runAsGroup | default 1000 }} /tmp/coredump
+      chmod 0770 /tmp/coredump
   volumeMounts:
     - name: host-rootfs
       mountPath: /mnt/host-rootfs
+    - name: coredump
+      mountPath: /tmp/coredump
 {{- end -}}
 
 {{/*
@@ -571,7 +584,7 @@ Usage: {{- tuple "<nf>" . | include "5g-control-plane.pod_common" | nindent 6 }}
 {{- define "5g-control-plane.pod_common" -}}
 {{- $serviceAccount := index . 0 -}}
 {{- $context := index . 1 -}}
-{{- if and $context.Values.podSecurityContext (not $context.Values.config.coreDump.enabled) }}
+{{- if $context.Values.podSecurityContext }}
 securityContext:
 {{ toYaml $context.Values.podSecurityContext | indent 2 }}
 {{- end }}
@@ -633,5 +646,6 @@ Usage: {{- tuple "<nf>" . | include "5g-control-plane.certs_volumes" | nindent 6
 - name: coredump
   hostPath:
     path: {{ $context.Values.config.coreDump.path }}
+    type: DirectoryOrCreate
 {{- end }}
 {{- end -}}

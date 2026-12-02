@@ -1,4 +1,5 @@
 {{/*
+# Copyright (C) 2026 Intel Corporation
 # Copyright 2020-present Open Networking Foundation
 
 # SPDX-License-Identifier: Apache-2.0
@@ -12,6 +13,10 @@ metadata:
   labels:
 {{ tuple "upf" . | include "omec-user-plane.metadata_labels" | indent 4 }}
 data:
+{{- $cpiface := (index .Values.config.upf.cfgFiles "upf.jsonc" | default dict).cpiface | default dict }}
+{{- if and (hasKey $cpiface "ue_ip_pool") (hasKey $cpiface "ue_ip_pools") }}
+{{- fail "config.upf.cfgFiles.upf.jsonc.cpiface: ue_ip_pool is deprecated and cannot be combined with ue_ip_pools (the UPF refuses to start); remove ue_ip_pool, for example with --set config.upf.cfgFiles.upf\\.jsonc.cpiface.ue_ip_pool=null" }}
+{{- end }}
 {{- range $key, $value := .Values.config.upf.cfgFiles }}
   {{ $key }}: {{ toJson $value | quote }}
 {{- end }}

@@ -38,10 +38,6 @@ spec:
       - name: af
         image: {{ .Values.images.repository }}{{ .Values.images.tags.af }}
         imagePullPolicy: {{ .Values.images.pullPolicy }}
-      {{ if .Values.config.coreDump.enabled }}
-        securityContext:
-          runAsUser: 0
-      {{ end }}
         stdin: true
         tty: true
         command: ["/opt/af-run.sh"]

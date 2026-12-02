@@ -1,5 +1,5 @@
 {{/*
-# Copyright 2024-present Intel Corporation
+# Copyright (C) 2024-present Intel Corporation
 # Copyright 2020-present Open Networking Foundation
 
 # SPDX-License-Identifier: Apache-2.0
@@ -32,16 +32,12 @@ spec:
       initContainers:
       {{- tuple "wait-nrf-module" "nrf" . | include "5g-control-plane.wait_dns" | nindent 6 }}
     {{- if .Values.config.coreDump.enabled }}
-    {{ tuple "sctplb" . | include "5g-control-plane.coredump_init" | indent 6 }}
+      {{- tuple "sctplb" . | include "5g-control-plane.coredump_init" | nindent 6 }}
     {{- end }}
       containers:
       - name: sctplb
         image: {{ .Values.images.repository }}{{ .Values.images.tags.sctplb }}
         imagePullPolicy: {{ .Values.images.pullPolicy }}
-      {{- if .Values.config.coreDump.enabled }}
-        securityContext:
-          runAsUser: 0
-      {{- end }}
         stdin: true
         tty: true
         command: ["/opt/sctplb-run.sh"]
@@ -85,5 +81,6 @@ spec:
       - name: coredump
         hostPath:
           path: {{ .Values.config.coreDump.path }}
+          type: DirectoryOrCreate
     {{- end }}
 {{- end }}
