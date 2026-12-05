@@ -35,6 +35,15 @@ jobs:
     with:
       branch_name: ${{ github.ref }}
 
+  e2e-tests:
+    permissions:
+      contents: read
+    uses: omec-project/.github/.github/workflows/e2e-test.yml@6457411b503e4615d5d875132fabc0c55d67eaf6 # v0.1.4
+    with:
+      branch_name: ${{ github.ref }}
+      chart_path: sdcore-helm-charts
+      logs_artifact_name: sdcore-helm-charts-e2e-logs
+
   fossa-scan:
     permissions:
       contents: read
