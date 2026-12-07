@@ -273,11 +273,11 @@ jobs:
           }
 
           echo "🚀 Starting individual charts processing..."
-          for dir in $(find . -maxdepth 1 -mindepth 1 -type d); do
+          while IFS= read -r -d '' -u 3 dir; do
             if [[ -f "$dir/Chart.yaml" ]] && [[ "$dir" != "${{ env.UMBRELLA_CHARTS }}" ]]; then
               process_chart "$dir" "individual"
             fi
-          done
+          done 3< <(find . -maxdepth 1 -mindepth 1 -type d -print0)
 
           echo ""
           echo "🚀 Starting umbrella chart processing..."
