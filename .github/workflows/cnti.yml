@@ -68,7 +68,7 @@ jobs:
           kubectl -n local-path-storage rollout status deployment local-path-provisioner --timeout 2m
           helm repo add mongodb https://mongodb.github.io/helm-charts
           helm install mongodb-kubernetes mongodb/mongodb-kubernetes \
-            --version 1.14.0 \
+            --version 1.17.0 \
             --namespace sdcore --create-namespace \
             --set operator.watchNamespace=sdcore \
             --wait --timeout 5m

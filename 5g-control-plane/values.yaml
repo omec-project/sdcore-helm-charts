@@ -172,7 +172,7 @@ resources:
 kafka:
   enabled: false
   name: kafka
-  version: "4.2.2"
+  version: "4.3.2"
   # A single dual-role (broker + controller) node.
   replicas: 1
   storage:
@@ -206,7 +206,7 @@ mongodb:
   # The MongoDBCommunity resource and replica set name; the Service is
   # <name>-svc.
   name: mongodb
-  version: "8.0.13"
+  version: "8.0.40"
   # Two data members and an arbiter, so that the replica set keeps a primary while a member moves (#180).
   members: 2
   arbiters: 1
