@@ -141,7 +141,7 @@ spec:
       {{- end }}
     {{- if .Values.config.spgwc.managedByRoc.enabled }}
       - name: init-sync
-        image: curlimages/curl:7.77.0
+        image: curlimages/curl:8.24.0
         imagePullPolicy: IfNotPresent
         stdin: true
         tty: true
