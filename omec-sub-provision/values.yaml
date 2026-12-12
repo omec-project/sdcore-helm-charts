@@ -6,7 +6,7 @@ images:
   repository: "ghcr.io/omec-project/" # default GitHub Registry
   tags:
     init: pod-init:rel-1.3.2
-    simapp: simapp:rel-1.10.0
+    simapp: simapp:rel-1.10.1
   pullPolicy: IfNotPresent
 
 nodeSelectors:
@@ -15,7 +15,7 @@ nodeSelectors:
   value: true
 
 # Pod security context of the network functions: they run as a non-root user.
-# Set it to null to run them as the images' default user (root). With
+# Set it to null to run them as the images' default user (UID 1000). With
 # config.coreDump.enabled it is not applied, because writing core dumps to the
 # host needs root.
 podSecurityContext:
