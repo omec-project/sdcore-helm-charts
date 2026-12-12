@@ -16,7 +16,7 @@ images:
     smf: 5gc-smf:rel-4.3.6
     udm: 5gc-udm:rel-3.1.3
     udr: 5gc-udr:rel-3.1.3
-    webui: 5gc-webui:rel-3.1.5
+    webui: 5gc-webui:rel-3.1.6
     metricfunc: metricfunc:rel-2.1.4
     sctplb: sctplb:rel-1.10.0
     upfadapter: upfadapter:rel-2.3.0
@@ -28,7 +28,7 @@ nodeSelectors:
   value: true
 
 # Pod security context of the network functions: they run as a non-root user.
-# Set it to null to run them as the images' default user (root). It also applies
+# Set it to null to run them as the images' default user (UID 1000). It also applies
 # with config.coreDump.enabled: only the coredump init container runs as root,
 # and it hands the core dump directory to runAsUser:runAsGroup.
 podSecurityContext:
