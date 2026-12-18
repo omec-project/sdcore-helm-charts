@@ -11,10 +11,11 @@ set -xe
 cp /usr/local/bin/simapp /tmp/coredump/
 {{- end }}
 
-CFGPATH=/tmp
+# Run simapp on the file in the configmap's volume (/opt), not on a copy: simapp watches its
+# config file and sends what changed to the webui, and only the one in the volume follows the
+# configmap. simapp does not write to it.
+CFGPATH=/opt
 FILENAME=simapp.yaml
-# copy config file from configmap (/opt) to a directory a non-root user can write (/tmp)
-cp /opt/$FILENAME $CFGPATH/$FILENAME
 cat $CFGPATH/$FILENAME
 echo ""
 
