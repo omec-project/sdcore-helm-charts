@@ -8,6 +8,7 @@
 {{- $accessConfig := index $upfConfig "access" }}
 {{- $coreConfig := index $upfConfig "core" }}
 {{- $upfMode := index $upfConfig "mode" }}
+{{- $routeControl := include "omec-user-plane.routeControl" . | fromYaml }}
 ---
 apiVersion: apps/v1
 kind: StatefulSet
@@ -161,6 +162,23 @@ spec:
             mountPath: /tmp/coredump
         {{- end }}
       - name: routectl
+      {{- if eq $routeControl.implementation "go" }}
+        image: {{ .Values.images.repository }}{{ .Values.images.tags.pfcp }}
+        imagePullPolicy: {{ .Values.images.pullPolicy }}
+        command: ["/bin/routectl"]
+        args:
+          - -config
+          - /tmp/conf/upf.jsonc
+          - -http
+          - :{{ $routeControl.httpPort }}
+        ports:
+          - name: routectl-http
+            containerPort: {{ $routeControl.httpPort }}
+            protocol: TCP
+        volumeMounts:
+          - name: configs
+            mountPath: /tmp/conf
+      {{- else }}
         image: {{ .Values.images.repository }}{{ .Values.images.tags.bess }}
         imagePullPolicy: {{ .Values.images.pullPolicy }}
         env:
@@ -171,6 +189,7 @@ spec:
           - -i
           - {{ index $accessConfig "ifname" }}
           - {{ index $coreConfig "ifname" }}
+      {{- end }}
       {{- if .Values.resources.enabled }}
         resources:
 {{ toYaml .Values.resources.routectl | indent 10 }}

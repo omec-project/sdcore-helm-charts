@@ -82,6 +82,18 @@ config:
       port: 8080
       # Provide nodePort when serviceType is NodePort
       #nodePort: 30088
+    # Which route controller the routectl container runs. It programs BESS's
+    # routes from the kernel's routing and neighbor tables.
+    #   python: route_control.py, from the bess image.
+    #   go: /bin/routectl, from the pfcp image, which needs upf 2.7.1 or
+    #       later. It reads the interface names and log level from upf.jsonc
+    #       and serves /status and /metrics on httpPort; the ServiceMonitor
+    #       scrapes the metrics when servicemonitor.enabled is true.
+    # Changing it replaces the pod, so bessd starts with no routes and the
+    # new controller programs them all; the two never run together.
+    routeControl:
+      implementation: python
+      httpPort: 8081
     hugepage:
       enabled: true
     sriov:

@@ -13,6 +13,11 @@ spec:
   endpoints:
   - path: /metrics
     port: prometheus-exporter
+{{- $routeControl := include "omec-user-plane.routeControl" . | fromYaml }}
+{{- if eq $routeControl.implementation "go" }}
+  - path: /metrics
+    port: routectl-http
+{{- end }}
   selector:
     matchLabels:
 {{ tuple "upf" . | include "omec-user-plane.metadata_labels" | indent 6 }}
