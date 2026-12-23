@@ -25,3 +25,4 @@ kind: Service
     protocol: TCP
     port: 8000
 {{- tuple "prometheus-exporter" "TCP" .Values.config.upf.prometheus.port .Values.config.upf.prometheus.nodePort . | include "omec-user-plane.service_port" | nindent 2 }}
+{{- tuple "routectl-http" "TCP" .Values.config.upf.routectl.httpPort nil . | include "omec-user-plane.service_port" | nindent 2 }}

@@ -13,6 +13,8 @@ spec:
   endpoints:
   - path: /metrics
     port: prometheus-exporter
+  - path: /metrics
+    port: routectl-http
   selector:
     matchLabels:
 {{ tuple "upf" . | include "omec-user-plane.metadata_labels" | indent 6 }}

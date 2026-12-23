@@ -5,8 +5,8 @@
 images:
   repository: "ghcr.io/omec-project/" # default GitHub Registry
   tags:
-    bess: upf-bess:rel-2.7.0
-    pfcp: upf-pfcp:rel-2.7.0
+    bess: upf-bess:rel-2.7.1
+    pfcp: upf-pfcp:rel-2.7.1
     sriov: aether-cni:rel-1.4.2
     tools: pod-init:rel-1.3.2
   pullPolicy: IfNotPresent
@@ -82,6 +82,12 @@ config:
       port: 8080
       # Provide nodePort when serviceType is NodePort
       #nodePort: 30088
+    # The route controller, which programs BESS's routes from the kernel's
+    # routing and neighbor tables. It is in the pfcp image since upf 2.7.1.
+    routectl:
+      # Serves /status and /metrics; the ServiceMonitor scrapes the metrics
+      # when servicemonitor.enabled is true.
+      httpPort: 8081
     hugepage:
       enabled: true
     sriov:

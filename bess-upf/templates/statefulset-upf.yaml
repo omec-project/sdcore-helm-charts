@@ -161,16 +161,21 @@ spec:
             mountPath: /tmp/coredump
         {{- end }}
       - name: routectl
-        image: {{ .Values.images.repository }}{{ .Values.images.tags.bess }}
+        image: {{ .Values.images.repository }}{{ .Values.images.tags.pfcp }}
         imagePullPolicy: {{ .Values.images.pullPolicy }}
-        env:
-          - name: PYTHONUNBUFFERED
-            value: "1"
-        command: ["/opt/bess/bessctl/conf/route_control.py"]
+        command: ["/bin/routectl"]
         args:
-          - -i
-          - {{ index $accessConfig "ifname" }}
-          - {{ index $coreConfig "ifname" }}
+          - -config
+          - /tmp/conf/upf.jsonc
+          - -http
+          - :{{ .Values.config.upf.routectl.httpPort }}
+        ports:
+          - name: routectl-http
+            containerPort: {{ .Values.config.upf.routectl.httpPort }}
+            protocol: TCP
+        volumeMounts:
+          - name: configs
+            mountPath: /tmp/conf
       {{- if .Values.resources.enabled }}
         resources:
 {{ toYaml .Values.resources.routectl | indent 10 }}
