@@ -131,17 +131,3 @@ Usage: {{- tuple "pfcp" "UDP" 8805 .Values.service.nodePort . | include "omec-us
   nodePort: {{ $nodePort }}
 {{- end }}
 {{- end -}}
-
-{{/*
-Return the route controller settings as YAML, with implementation checked.
-Usage: {{- $routeControl := include "omec-user-plane.routeControl" . | fromYaml }}
-*/}}
-{{- define "omec-user-plane.routeControl" -}}
-{{- $rc := .Values.config.upf.routeControl | default dict -}}
-{{- $impl := $rc.implementation | default "python" -}}
-{{- if not (has $impl (list "python" "go")) -}}
-{{- fail (printf "config.upf.routeControl.implementation must be python or go, not %q" $impl) -}}
-{{- end -}}
-implementation: {{ $impl }}
-httpPort: {{ $rc.httpPort | default 8081 }}
-{{- end -}}
