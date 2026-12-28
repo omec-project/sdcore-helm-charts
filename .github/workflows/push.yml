@@ -150,6 +150,28 @@ jobs:
             fi
           }
 
+          # Function to push a packaged chart, with retries. GHCR can answer "not
+          # found" for a manifest it has just accepted, which fails helm's tag
+          # step. Every try pushes the same package: its digest is unchanged, so
+          # a retry finds the manifest uploaded before and only has to tag it.
+          push_chart() {
+            local package="$1"
+            local max_attempts=5
+            local attempt
+
+            for ((attempt = 1; attempt <= max_attempts; attempt++)); do
+              if helm push "$package" "oci://${{ env.REGISTRY }}/${{ github.repository_owner }}"; then
+                return 0
+              fi
+              if ((attempt < max_attempts)); then
+                echo "⚠️  Push attempt $attempt/$max_attempts failed for $package, retrying in $((attempt * 5))s"
+                sleep "$((attempt * 5))"
+              fi
+            done
+
+            return 1
+          }
+
           # Function to process a chart (individual or umbrella)
           process_chart() {
             local chart_dir="$1"
@@ -260,8 +282,7 @@ jobs:
 
             echo "📦 Publishing $chart_type chart $chart_name:$chart_version to OCI registry"
 
-            if helm push "${{ env.CHARTS_DIR }}/$chart_name-$chart_version.tgz" \
-              "oci://${{ env.REGISTRY }}/${{ github.repository_owner }}"; then
+            if push_chart "${{ env.CHARTS_DIR }}/$chart_name-$chart_version.tgz"; then
               echo "✅ Successfully pushed $chart_type chart $chart_name:$chart_version"
               SUCCESS_COUNT=$((SUCCESS_COUNT + 1))
               return 0
