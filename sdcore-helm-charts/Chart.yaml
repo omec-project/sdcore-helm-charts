@@ -7,16 +7,41 @@
 
 apiVersion: v2
 name: sd-core
-description: SD-Core control plane services
-icon: https://guide.opencord.org/logos/cord.svg
+description: Aether SD-Core, an open source, cloud native 5G core for private 5G networks
+icon: https://docs.sd-core.aetherproject.org/_static/sdcore.svg
 type: application
 # Set when the chart is published, from the VERSION file at the repository
 # root (see the README); not edited by hand.
 version: 0.0.0
 home: https://aetherproject.org/sd-core/
+sources:
+  - https://github.com/omec-project/sdcore-helm-charts
+  - https://github.com/omec-project
+keywords:
+  - 5g
+  - 5g-core
+  - 5gc
+  - private-5g
+  - 3gpp
+  - amf
+  - smf
+  - upf
+  - sd-core
+  - aether
 maintainers:
   - name: SD-Core Support
     email: dev@lists.aetherproject.org
+# Shown on the chart's Artifact Hub page
+annotations:
+  artifacthub.io/category: networking
+  artifacthub.io/license: Apache-2.0
+  artifacthub.io/links: |
+    - name: Documentation
+      url: https://docs.sd-core.aetherproject.org/
+    - name: Aether OnRamp
+      url: https://docs.aetherproject.org/onramp/overview.html
+    - name: support
+      url: https://github.com/omec-project/sdcore-helm-charts/issues
 
 # The sibling charts' versions are set with this chart's when it is published.
 dependencies:
