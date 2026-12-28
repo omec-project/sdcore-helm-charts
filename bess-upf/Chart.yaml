@@ -5,7 +5,7 @@
 apiVersion: v2
 description: OMEC user plane based on BESS
 name: bess-upf
-icon: https://guide.opencord.org/logos/cord.svg
+icon: https://docs.sd-core.aetherproject.org/_static/sdcore.svg
 
 # Set when the chart is published, from the VERSION file at the repository
 # root (see the README); not edited by hand.

@@ -11,6 +11,13 @@ SPDX-License-Identifier: Apache-2.0
 # SDCore Helm Charts
 This repository contains Helm charts for deploying `Aether SD-Core` on Kubernetes.
 
+## Install
+
+The `sd-core` chart installs the whole core. See its
+[README](./sdcore-helm-charts/README.md) for prerequisites and install steps.
+
+## Configuration notes
+
 Note that these Helm Charts can be used to deploy the Aether SD-Core. However,
 the user should override the values.yaml file(s) to be able to properly deploy
 all pods. One simple way to do so is by using the
