@@ -1,0 +1,14 @@
+# Copyright (C) 2026-present Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# Artifact Hub metadata for the sd-core chart. Artifact Hub reads it from the
+# registry, not from this repository: after a change, push it to
+# ghcr.io/omec-project/sd-core:artifacthub.io with oras.
+repositoryID: a2f750b0-b275-4921-8776-29db0036fe4f
+owners:
+  - name: Gabriel Arrobo
+    email: gabriel.arrobo@intel.com
+# The pre-releases published on every merge to main, such as 6.2.3-dev.228.
+ignore:
+  - name: sd-core
+    version: -dev
